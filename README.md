@@ -1,107 +1,110 @@
-# Análise de Dados Aplicada à Dosimetria em Diagnóstico por Imagem
+# Diagnostic Imaging Dosimetry: A Radiation Dose Simulation and Analysis Study
 
-## Objetivo
+## Overview
 
-Este projeto simula um banco de dados hospitalar para análise de dose de radiação recebida por pacientes em exames de diagnóstico por imagem.
+This project simulates a hospital database to analyze the radiation dose received by patients undergoing diagnostic imaging exams (e.g., X-ray, CT).
 
-O objetivo é aplicar conceitos de SQL e Python para:
+The goal is to apply relational data modeling and quantitative analysis to a core problem in medical physics and radiation protection:
 
-- Modelagem relacional
-- Consultas com JOIN
-- Agregações e estatística descritiva
-- Aplicação de regra de negócio (classificação de risco)
-- Visualização de dados
-
----
-
-## Estrutura do Banco de Dados
-
-O banco é composto por quatro tabelas relacionais:
-
-- pacientes  
-- exames  
-- equipamentos  
-- registros_exames  
-
-A tabela `registros_exames` integra as demais por meio de chaves estrangeiras.
-
-Os dados são simulados automaticamente para o ano de 2025.
+- Relational modeling of clinical and dosimetric data
+- Querying and integrating patient, exam, and equipment records
+- Aggregation and descriptive statistics of absorbed dose
+- Application of a radiation protection threshold (risk classification)
+- Visualization of dose distribution and accumulation
 
 ---
 
-## Tecnologias Utilizadas
+## Database Structure
 
-- Python 3  
-- SQLite  
-- Pandas  
-- Matplotlib  
+The database consists of four relational tables:
 
----
+- `patients`
+- `exams`
+- `equipment`
+- `exam_records`
 
-## Como Executar
+The `exam_records` table integrates the others through foreign keys, linking each patient to the exams performed, the equipment used, and the resulting dose.
 
-1. Clone o repositório:
-
-git clone <link-do-repositorio>
-
-
-2. Execute a criação do banco:
-
-python criacao_banco.py
-
-
-3. Execute a análise:
-
-python analise_dados.py
-
-
-O script exibirá:
-
-- Resumo estatístico das doses
-- Classificação de risco anual por paciente
-- Gráfico da dose acumulada anual
+Data is automatically simulated for the year 2025.
 
 ---
 
-## Regra de Negócio Aplicada
+## Technologies Used
 
-Foi definido um limite anual hipotético de 100 mSv.
-
-Pacientes acima desse valor são classificados como:
-
-ACIMA DO LIMITE
-
-Demais pacientes:
-
-DENTRO DO LIMITE
-
-No gráfico, pacientes acima do limite são destacados em vermelho.
+- Python 3
+- SQLite
+- Pandas
+- Matplotlib
 
 ---
 
-## Resultados Obtidos
+## How to Run
 
-A análise permite identificar:
+1. Clone the repository:
 
-- Pacientes com maior dose acumulada
-- Impacto de exames de maior intensidade (ex: Tomografia)
-- Distribuição estatística das doses
+```
+git clone <repository-link>
+```
+
+2. Create the database:
+
+```
+python create_database.py
+```
+
+3. Run the analysis:
+
+```
+python analyze_data.py
+```
+
+The script outputs:
+
+- Statistical summary of doses
+- Annual risk classification per patient
+- Chart of accumulated annual dose
 
 ---
 
-## Objetivo Profissional
+## Radiation Protection Threshold
 
-Este projeto foi desenvolvido com foco em:
+A hypothetical annual reference level of 100 mSv was defined, consistent with the kind of dose-limit reasoning used in radiation protection.
 
-- Consolidação de SQL aplicado
-- Integração SQL + Python
-- Estruturação de projeto para portfólio em Análise de Dados
-- Aplicação de raciocínio quantitativo na área da saúde
+Patients above this value are classified as:
+
+**ABOVE THRESHOLD**
+
+Remaining patients:
+
+**WITHIN THRESHOLD**
+
+In the chart, patients above the threshold are highlighted in red.
 
 ---
 
-## Autor
+## Results
+
+The analysis allows identification of:
+
+- Patients with the highest accumulated dose
+- The impact of higher-intensity exams (e.g., CT scans) on cumulative dose
+- The statistical distribution of doses across the simulated population
+
+---
+
+## Research Objective
+
+This project was developed to explore, from a medical physics perspective:
+
+- Quantitative reasoning applied to radiation dosimetry in a clinical setting
+- Relational modeling of dose and exam data as a foundation for larger dosimetry datasets
+- Integration of SQL and Python for dose tracking and radiation protection analysis
+- A first step toward research in medical physics and dosimetry
+
+---
+
+## Author
 
 Wildenbergue Jr.
-Graduando em Física  
-Foco em Física Médica, Dosimetria e Perícia Científica
+Undergraduate Student in Physics (B.S.)
+Focus: Medical Physics, Computational Dosimetry & Radiation Protection
