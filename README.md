@@ -45,16 +45,16 @@ The analysis checks that the simulated median effective dose for each exam match
 |---|---|---|
 | Chest radiograph (PA + lateral) | 0.10 | 0.1 |
 | Screening mammography | 0.41 | 0.4 |
-| Abdominal radiograph | 0.65 | 0.7 |
-| Head CT | 2.05 | 2 |
-| Chest CT | 7.06 | 7 |
-| Abdomen-pelvis CT | 9.42 | 10 |
+| Abdominal radiograph | 0.68 | 0.7 |
+| Head CT | 2.06 | 2 |
+| Chest CT | 6.85 | 7 |
+| Abdomen-pelvis CT | 9.96 | 10 |
 
 ### Population model
 
-- 500 adult patients, one calendar year (2025).
+- 2,000 adult patients, one calendar year (2025).
 - Most patients ("routine") have 1 to 5 exams, mostly radiography.
-- About 4% ("recurrent", e.g. oncology follow-up) have 12 to 30 exams, mostly chest and abdominal CT.
+- About 1% ("recurrent", e.g. oncology follow-up) have 12 to 30 exams, mostly chest and abdominal CT. This small share reflects dose-tracking surveys, in which only a small fraction of patients reach very high cumulative doses.
 - Each exam is assigned to a unit of the matching modality (a CT exam is never recorded on a mammography unit).
 
 All parameters can be set from the command line, and a fixed random seed makes every run reproducible.
@@ -69,10 +69,10 @@ The 100 mSv value used here is a **review flag**, not a limit. It is the cumulat
 
 ## Results (seed 42)
 
-- 500 patients, 1,834 exams.
-- Median cumulative effective dose: **3.2 mSv** per patient per year.
-- **13 patients (2.6%)** reached 100 mSv or more, all of them in the recurrent-imaging group, with 13 to 28 CT exams each.
-- CT accounts for about **95% of the collective dose** while making up less than half of all exams (abdomen-pelvis CT 43%, chest CT 40%, head CT 12%).
+- 2,000 patients, 6,371 exams.
+- Median cumulative effective dose: **2.8 mSv** per patient per year.
+- **18 patients (0.9%)** reached 100 mSv or more, all of them in the recurrent-imaging group, with 13 to 25 CT exams each.
+- CT accounts for about **93% of the collective dose** while making up about a third of all exams (chest CT 41%, abdomen-pelvis CT 37%, head CT 15%).
 
 This mirrors what dose-tracking studies report: cumulative dose is concentrated in a small number of patients, and CT is the dominant contributor.
 
@@ -109,7 +109,7 @@ python data_analysis.py            # prints the analysis, saves figures to outpu
 Useful options:
 
 ```bash
-python create_database.py --patients 2000 --recurrent-fraction 0.01 --seed 7
+python create_database.py --patients 5000 --recurrent-fraction 0.02 --seed 7
 python data_analysis.py --show     # also opens the figures on screen
 ```
 
@@ -126,6 +126,7 @@ Outputs in `output/`:
 - **Effective dose is a radiation protection quantity, not a measure of individual risk.** It is calculated for a reference person and ignores the patient's age, sex and size, which strongly affect risk (ICRP Publication 103). Summing effective doses is useful for tracking and comparison, not for estimating cancer risk for one person.
 - The *k* coefficients are adult population averages and do not account for patient size. Size-specific dose estimates (SSDE, AAPM Report No. 204) would refine the CT doses.
 - Mammography dose is usually expressed as mean glandular dose (MGD) rather than effective dose.
+- The typical doses come from a 2008 catalog. Modern CT scanners, with iterative reconstruction and automatic exposure control, often deliver lower doses, so the CT values here are best read as conservative.
 - The data are synthetic; exam frequencies and the share of recurrent patients are assumptions, not measurements.
 
 ---

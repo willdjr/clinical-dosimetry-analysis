@@ -112,8 +112,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Create a simulated diagnostic imaging dose registry.")
     parser.add_argument("--db", default="hospital.db")
-    parser.add_argument("--patients", type=int, default=500)
-    parser.add_argument("--recurrent-fraction", type=float, default=0.04)
+    parser.add_argument("--patients", type=int, default=2000)
+    parser.add_argument("--recurrent-fraction", type=float, default=0.01)
     parser.add_argument("--year", type=int, default=2025)
     parser.add_argument("--seed", type=int, default=42,
                         help="random seed, so results are reproducible")
