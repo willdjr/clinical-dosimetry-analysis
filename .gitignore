@@ -2,3 +2,4 @@
 .idea/
 hospital.db
 __pycache__/
+output/
